@@ -1,14 +1,12 @@
-version: '3.8'
-
 services:
   outsource-nginx:
-    image: nginx:alpine
+    build:
+      context: ./frontend
     container_name: outsource-nginx
     ports:
       - "8180:80"
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
-      - ./frontend/dist:/usr/share/nginx/html
       - ./uploads:/usr/share/nginx/html/uploads
     depends_on:
       - outsource-backend
